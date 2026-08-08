@@ -1,0 +1,1607 @@
+/* =========================================
+   Minecraft World Builder
+   style.css
+========================================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+:root {
+
+    --bg: #172019;
+
+    --panel: #29352c;
+
+    --panel-dark: #1e2821;
+
+    --border: #465649;
+
+    --text: #f4f7f4;
+
+    --muted: #bdc8bf;
+
+    --green: #79d657;
+
+    --green-dark: #397c2e;
+
+    --button: #3c4a40;
+
+    --button-hover: #4a5d4f;
+
+    --cell-size: 32px;
+
+}
+
+
+html {
+
+    min-height: 100%;
+
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+
+        linear-gradient(
+            rgba(7, 12, 8, 0.78),
+            rgba(7, 12, 8, 0.88)
+        ),
+
+        repeating-linear-gradient(
+            45deg,
+            #1d281f 0 24px,
+            #223025 24px 48px
+        );
+
+    transition:
+        background 0.5s ease;
+
+}
+
+
+button,
+select,
+input {
+
+    font: inherit;
+
+}
+
+
+button,
+select {
+
+    color: var(--text);
+
+    background:
+        var(--button);
+
+    border:
+        2px solid
+        var(--border);
+
+    border-radius:
+        7px;
+
+}
+
+
+button {
+
+    cursor: pointer;
+
+    transition:
+
+        transform 0.12s ease,
+
+        background 0.15s ease,
+
+        border-color 0.15s ease,
+
+        opacity 0.15s ease;
+
+}
+
+
+button:hover:not(:disabled) {
+
+    background:
+        var(--button-hover);
+
+    border-color:
+        #75867a;
+
+}
+
+
+button:active:not(:disabled) {
+
+    transform:
+        scale(0.97);
+
+}
+
+
+button:disabled {
+
+    opacity: 0.38;
+
+    cursor:
+        not-allowed;
+
+}
+
+
+#app {
+
+    min-height:
+        100vh;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.topbar {
+
+    min-height:
+        88px;
+
+    padding:
+        15px 22px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        20px;
+
+    background:
+        rgba(
+            28,
+            39,
+            31,
+            0.96
+        );
+
+    border-bottom:
+        3px solid
+        #435347;
+
+    position:
+        relative;
+
+    z-index:
+        5;
+
+}
+
+
+.title-area h1 {
+
+    color:
+        #8be466;
+
+    font-size:
+        clamp(
+            24px,
+            3vw,
+            38px
+        );
+
+    text-shadow:
+        3px 3px 0
+        #23441d;
+
+}
+
+
+.title-area p {
+
+    margin-top:
+        5px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        14px;
+
+}
+
+
+.top-actions {
+
+    display:
+        flex;
+
+    gap:
+        10px;
+
+}
+
+
+.top-actions button {
+
+    padding:
+        11px 16px;
+
+    font-weight:
+        700;
+
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.builder-layout {
+
+    width:
+        100%;
+
+    min-height:
+        calc(
+            100vh - 88px
+        );
+
+    padding:
+        14px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+
+        minmax(
+            215px,
+            260px
+        )
+
+        minmax(
+            0,
+            1fr
+        )
+
+        minmax(
+            205px,
+            240px
+        );
+
+    gap:
+        14px;
+
+}
+
+
+.sidebar,
+.right-sidebar {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        14px;
+
+    min-width:
+        0;
+
+}
+
+
+/* =========================================
+   PANELS
+========================================= */
+
+.panel {
+
+    padding:
+        14px;
+
+    background:
+
+        rgba(
+            43,
+            55,
+            46,
+            0.97
+        );
+
+    border:
+
+        2px solid
+        var(--border);
+
+    border-radius:
+        10px;
+
+    box-shadow:
+
+        inset
+        0 0 0 1px
+        rgba(
+            255,
+            255,
+            255,
+            0.025
+        ),
+
+        0 7px 18px
+        rgba(
+            0,
+            0,
+            0,
+            0.23
+        );
+
+}
+
+
+.panel h2 {
+
+    margin-bottom:
+        12px;
+
+    color:
+        #86e461;
+
+    font-size:
+        18px;
+
+}
+
+
+/* =========================================
+   TOOLS
+========================================= */
+
+.tool-buttons {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:
+        8px;
+
+}
+
+
+.tool-btn {
+
+    min-height:
+        44px;
+
+    padding:
+        7px;
+
+    font-weight:
+        700;
+
+}
+
+
+.tool-btn.active,
+.block-option.active {
+
+    background:
+        var(--green-dark);
+
+    border-color:
+        #a5f488;
+
+    box-shadow:
+        0 0 0 1px
+        #70c94f;
+
+}
+
+
+/* =========================================
+   BLOCK PALETTE
+========================================= */
+
+.block-palette {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:
+        8px;
+
+    max-height:
+        520px;
+
+    overflow-y:
+        auto;
+
+    padding-right:
+        4px;
+
+}
+
+
+.block-option {
+
+    min-height:
+        62px;
+
+    padding:
+        6px 5px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        5px;
+
+    font-size:
+        12px;
+
+    line-height:
+        1.1;
+
+    font-weight:
+        700;
+
+}
+
+
+.block-preview {
+
+    width:
+        28px;
+
+    height:
+        21px;
+
+    display:
+        block;
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.3
+        );
+
+    box-shadow:
+
+        inset
+        0 0 0 1px
+        rgba(
+            0,
+            0,
+            0,
+            0.22
+        );
+
+}
+
+
+/* =========================================
+   WORLD AREA
+========================================= */
+
+.world-section {
+
+    min-width:
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    overflow:
+        hidden;
+
+    background:
+        rgba(
+            20,
+            28,
+            23,
+            0.82
+        );
+
+    border:
+        2px solid
+        var(--border);
+
+    border-radius:
+        10px;
+
+}
+
+
+.world-toolbar {
+
+    padding:
+        10px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        8px;
+
+    background:
+        var(--panel-dark);
+
+    border-bottom:
+        2px solid
+        var(--border);
+
+}
+
+
+.world-toolbar button {
+
+    padding:
+        9px 13px;
+
+}
+
+
+.toolbar-divider {
+
+    width:
+        2px;
+
+    height:
+        30px;
+
+    background:
+        var(--border);
+
+    margin:
+        0 3px;
+
+}
+
+
+.world-wrapper {
+
+    flex:
+        1;
+
+    min-height:
+        680px;
+
+    padding:
+        26px;
+
+    overflow:
+        auto;
+
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    justify-content:
+        center;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(
+                84,
+                126,
+                88,
+                0.12
+            ),
+            rgba(
+                0,
+                0,
+                0,
+                0.1
+            )
+        );
+
+}
+
+
+/* =========================================
+   WORLD GRID
+========================================= */
+
+.world-grid {
+
+    --cell-size:
+        32px;
+
+    width:
+        max-content;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            20,
+            var(--cell-size)
+        );
+
+    grid-template-rows:
+        repeat(
+            20,
+            var(--cell-size)
+        );
+
+    border:
+        4px solid
+        #111711;
+
+    box-shadow:
+        0 13px 38px
+        rgba(
+            0,
+            0,
+            0,
+            0.48
+        );
+
+    transition:
+        filter 0.5s ease;
+
+}
+
+
+.world-cell {
+
+    width:
+        var(--cell-size);
+
+    height:
+        var(--cell-size);
+
+    min-width:
+        0;
+
+    padding:
+        0;
+
+    border:
+        1px solid
+        rgba(
+            0,
+            0,
+            0,
+            0.22
+        );
+
+    border-radius:
+        0;
+
+    cursor:
+        crosshair;
+
+    touch-action:
+        manipulation;
+
+    transition:
+        filter 0.08s ease;
+
+}
+
+
+.world-cell:hover {
+
+    filter:
+        brightness(1.18);
+
+    outline:
+        2px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.62
+        );
+
+    outline-offset:
+        -2px;
+
+}
+
+
+.world-cell.empty {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #2d3931,
+            #253029
+        );
+
+}
+
+
+/* =========================================
+   HUD
+========================================= */
+
+.hud-row {
+
+    padding:
+        8px 0;
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    color:
+        var(--muted);
+
+    border-bottom:
+
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.08
+        );
+
+}
+
+
+.hud-row:last-child {
+
+    border-bottom:
+        0;
+
+}
+
+
+.hud-row strong {
+
+    color:
+        white;
+
+    text-align:
+        right;
+
+}
+
+
+/* =========================================
+   MINI MAP
+========================================= */
+
+.mini-map {
+
+    display:
+        block;
+
+    width:
+        100%;
+
+    aspect-ratio:
+        1 / 1;
+
+    image-rendering:
+        pixelated;
+
+    background:
+        #263129;
+
+    border:
+        3px solid
+        #121812;
+
+}
+
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+select {
+
+    width:
+        100%;
+
+    min-height:
+        42px;
+
+    padding:
+        8px 10px;
+
+}
+
+
+#weatherSelect {
+
+    margin-top:
+        8px;
+
+}
+
+
+.wide-btn {
+
+    width:
+        100%;
+
+    min-height:
+        42px;
+
+    padding:
+        8px;
+
+}
+
+
+.export-btn {
+
+    font-weight:
+        700;
+
+}
+
+
+/* =========================================
+   MUSIC
+========================================= */
+
+.music-buttons {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:
+        8px;
+
+}
+
+
+.music-buttons button {
+
+    min-height:
+        40px;
+
+}
+
+
+.volume-label {
+
+    display:
+        block;
+
+    margin:
+        12px 0 5px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        13px;
+
+}
+
+
+#volumeControl {
+
+    width:
+        100%;
+
+    accent-color:
+        #72cb52;
+
+}
+
+
+.small-note {
+
+    margin-top:
+        8px;
+
+    color:
+        #aebbb1;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.4;
+
+}
+
+
+/* =========================================
+   STATUS MESSAGE
+========================================= */
+
+.status-message {
+
+    position:
+        fixed;
+
+    left:
+        50%;
+
+    bottom:
+        24px;
+
+    z-index:
+        2000;
+
+    max-width:
+        min(
+            90vw,
+            420px
+        );
+
+    padding:
+        10px 16px;
+
+    color:
+        white;
+
+    background:
+        rgba(
+            18,
+            27,
+            20,
+            0.96
+        );
+
+    border:
+        2px solid
+        #65856b;
+
+    border-radius:
+        8px;
+
+    box-shadow:
+        0 9px 25px
+        rgba(
+            0,
+            0,
+            0,
+            0.4
+        );
+
+    opacity:
+        0;
+
+    pointer-events:
+        none;
+
+    transform:
+        translate(
+            -50%,
+            15px
+        );
+
+    transition:
+
+        opacity 0.2s ease,
+
+        transform 0.2s ease;
+
+}
+
+
+.status-message.show {
+
+    opacity:
+        1;
+
+    transform:
+        translate(
+            -50%,
+            0
+        );
+
+}
+
+
+/* =========================================
+   NIGHT MODE
+========================================= */
+
+body.night-mode {
+
+    background:
+
+        linear-gradient(
+            rgba(
+                5,
+                8,
+                20,
+                0.9
+            ),
+
+            rgba(
+                5,
+                8,
+                20,
+                0.95
+            )
+        ),
+
+        #080d18;
+
+}
+
+
+body.night-mode .topbar {
+
+    background:
+        rgba(
+            16,
+            24,
+            39,
+            0.97
+        );
+
+}
+
+
+body.night-mode .panel,
+body.night-mode .world-toolbar {
+
+    background-color:
+        rgba(
+            27,
+            36,
+            50,
+            0.97
+        );
+
+}
+
+
+body.night-mode .world-section {
+
+    background:
+        rgba(
+            12,
+            18,
+            29,
+            0.92
+        );
+
+}
+
+
+body.night-mode .world-grid {
+
+    filter:
+
+        brightness(0.62)
+
+        saturate(0.82)
+
+        contrast(1.05);
+
+}
+
+
+/* =========================================
+   WEATHER
+========================================= */
+
+body::before {
+
+    content:
+        "";
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        1500;
+
+    pointer-events:
+        none;
+
+}
+
+
+/* RAIN */
+
+body.weather-rain::before {
+
+    background:
+
+        repeating-linear-gradient(
+            105deg,
+
+            transparent
+            0 16px,
+
+            rgba(
+                188,
+                220,
+                255,
+                0.38
+            )
+            17px,
+
+            transparent
+            18px 31px
+        );
+
+    animation:
+
+        rainMove
+        0.5s
+        linear
+        infinite;
+
+}
+
+
+@keyframes rainMove {
+
+    from {
+
+        background-position:
+            0 0;
+
+    }
+
+    to {
+
+        background-position:
+            32px 95px;
+
+    }
+
+}
+
+
+/* SNOW */
+
+body.weather-snow::before {
+
+    background-image:
+
+        radial-gradient(
+            circle,
+
+            rgba(
+                255,
+                255,
+                255,
+                0.9
+            )
+            0 2px,
+
+            transparent
+            2.8px
+        ),
+
+        radial-gradient(
+            circle,
+
+            rgba(
+                255,
+                255,
+                255,
+                0.7
+            )
+            0 1.5px,
+
+            transparent
+            2.3px
+        );
+
+    background-size:
+
+        42px 42px,
+
+        63px 63px;
+
+    background-position:
+
+        0 0,
+
+        20px -30px;
+
+    animation:
+
+        snowMove
+        4.5s
+        linear
+        infinite;
+
+}
+
+
+@keyframes snowMove {
+
+    from {
+
+        background-position:
+
+            0 -60px,
+
+            20px -70px;
+
+    }
+
+    to {
+
+        background-position:
+
+            40px 130px,
+
+            -20px 110px;
+
+    }
+
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+
+    width:
+        10px;
+
+    height:
+        10px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background:
+        #18211b;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background:
+        #536658;
+
+    border-radius:
+        10px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background:
+        #6b7f6e;
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .builder-layout {
+
+        grid-template-columns:
+
+            215px
+
+            minmax(
+                0,
+                1fr
+            );
+
+    }
+
+
+    .right-sidebar {
+
+        grid-column:
+            1 / -1;
+
+        display:
+            grid;
+
+        grid-template-columns:
+
+            repeat(
+                3,
+                minmax(
+                    180px,
+                    1fr
+                )
+            );
+
+        align-items:
+            start;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    .topbar {
+
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+
+        text-align:
+            center;
+
+    }
+
+
+    .top-actions {
+
+        justify-content:
+            center;
+
+    }
+
+
+    .builder-layout {
+
+        display:
+            flex;
+
+        flex-direction:
+            column;
+
+        padding:
+            8px;
+
+    }
+
+
+    .sidebar {
+
+        order:
+            1;
+
+    }
+
+
+    .world-section {
+
+        order:
+            2;
+
+    }
+
+
+    .right-sidebar {
+
+        order:
+            3;
+
+        display:
+            flex;
+
+    }
+
+
+    .tool-buttons {
+
+        grid-template-columns:
+
+            repeat(
+                4,
+                minmax(
+                    82px,
+                    1fr
+                )
+            );
+
+        overflow-x:
+            auto;
+
+    }
+
+
+    .block-palette {
+
+        grid-template-columns:
+
+            repeat(
+                4,
+                minmax(
+                    90px,
+                    1fr
+                )
+            );
+
+        max-height:
+            260px;
+
+    }
+
+
+    .world-wrapper {
+
+        min-height:
+            520px;
+
+        padding:
+            14px;
+
+        justify-content:
+            flex-start;
+
+    }
+
+
+    .world-toolbar {
+
+        justify-content:
+            flex-start;
+
+        flex-wrap:
+            nowrap;
+
+        overflow-x:
+            auto;
+
+    }
+
+
+    .world-toolbar button,
+    .toolbar-divider {
+
+        flex-shrink:
+            0;
+
+    }
+
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .title-area h1 {
+
+        font-size:
+            25px;
+
+    }
+
+
+    .title-area p {
+
+        font-size:
+            12px;
+
+    }
+
+
+    .top-actions {
+
+        display:
+            grid;
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+
+    .tool-buttons {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+
+    .block-palette {
+
+        grid-template-columns:
+
+            repeat(
+                2,
+                1fr
+            );
+
+    }
+
+
+    .panel {
+
+        padding:
+            12px;
+
+    }
+
+}

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Minecraft World Builder</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <header class="topbar">
+
+            <div class="title-area">
+
+                <h1>
+                    Minecraft World Builder
+                </h1>
+
+                <p>
+                    Creative building in your browser
+                </p>
+
+            </div>
+
+            <div class="top-actions">
+
+                <button
+                    id="saveBtn"
+                    type="button"
+                >
+                    Save World
+                </button>
+
+                <button
+                    id="loadBtn"
+                    type="button"
+                >
+                    Load World
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             MAIN BUILDER
+        ========================== -->
+
+        <main class="builder-layout">
+
+
+            <!-- =========================
+                 LEFT SIDEBAR
+            ========================== -->
+
+            <aside class="sidebar">
+
+                <section class="panel">
+
+                    <h2>
+                        Tools
+                    </h2>
+
+                    <div class="tool-buttons">
+
+                        <button
+                            class="tool-btn active"
+                            data-tool="place"
+                            type="button"
+                        >
+                            Place
+                        </button>
+
+                        <button
+                            class="tool-btn"
+                            data-tool="erase"
+                            type="button"
+                        >
+                            Eraser
+                        </button>
+
+                        <button
+                            class="tool-btn"
+                            data-tool="fill"
+                            type="button"
+                        >
+                            Fill
+                        </button>
+
+                        <button
+                            class="tool-btn"
+                            data-tool="eyedropper"
+                            type="button"
+                        >
+                            Eyedropper
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <section class="panel palette-panel">
+
+                    <h2>
+                        Blocks
+                    </h2>
+
+                    <div
+                        id="blockPalette"
+                        class="block-palette"
+                    ></div>
+
+                </section>
+
+            </aside>
+
+
+            <!-- =========================
+                 WORLD AREA
+            ========================== -->
+
+            <section class="world-section">
+
+                <div class="world-toolbar">
+
+                    <button
+                        id="undoBtn"
+                        type="button"
+                    >
+                        ↶ Undo
+                    </button>
+
+                    <button
+                        id="redoBtn"
+                        type="button"
+                    >
+                        ↷ Redo
+                    </button>
+
+                    <span class="toolbar-divider"></span>
+
+                    <button
+                        id="zoomOutBtn"
+                        type="button"
+                    >
+                        − Zoom Out
+                    </button>
+
+                    <button
+                        id="resetZoomBtn"
+                        type="button"
+                    >
+                        Reset Zoom
+                    </button>
+
+                    <button
+                        id="zoomInBtn"
+                        type="button"
+                    >
+                        + Zoom In
+                    </button>
+
+                </div>
+
+
+                <div class="world-wrapper">
+
+                    <div
+                        id="worldGrid"
+                        class="world-grid"
+                        aria-label="20 by 20 Minecraft building grid"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 RIGHT SIDEBAR
+            ========================== -->
+
+            <aside class="right-sidebar">
+
+
+                <!-- HUD -->
+
+                <section class="panel">
+
+                    <h2>
+                        HUD
+                    </h2>
+
+                    <div class="hud-row">
+
+                        <span>
+                            Tool
+                        </span>
+
+                        <strong id="hudTool">
+                            Place
+                        </strong>
+
+                    </div>
+
+
+                    <div class="hud-row">
+
+                        <span>
+                            Block
+                        </span>
+
+                        <strong id="hudBlock">
+                            Grass
+                        </strong>
+
+                    </div>
+
+
+                    <div class="hud-row">
+
+                        <span>
+                            World Size
+                        </span>
+
+                        <strong>
+                            20 × 20
+                        </strong>
+
+                    </div>
+
+
+                    <div class="hud-row">
+
+                        <span>
+                            Blocks Placed
+                        </span>
+
+                        <strong id="hudBlocksPlaced">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="hud-row">
+
+                        <span>
+                            Zoom
+                        </span>
+
+                        <strong id="hudZoom">
+                            100%
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MINI MAP -->
+
+                <section class="panel">
+
+                    <h2>
+                        Mini Map
+                    </h2>
+
+                    <canvas
+                        id="miniMap"
+                        class="mini-map"
+                        width="200"
+                        height="200"
+                    ></canvas>
+
+                </section>
+
+
+                <!-- SAVE SLOT -->
+
+                <section class="panel">
+
+                    <h2>
+                        Save Slot
+                    </h2>
+
+                    <select id="saveSlot">
+
+                        <option value="world1">
+                            World 1
+                        </option>
+
+                        <option value="world2">
+                            World 2
+                        </option>
+
+                        <option value="world3">
+                            World 3
+                        </option>
+
+                    </select>
+
+                </section>
+
+
+                <!-- ENVIRONMENT -->
+
+                <section class="panel">
+
+                    <h2>
+                        Environment
+                    </h2>
+
+                    <button
+                        id="dayNightBtn"
+                        class="wide-btn"
+                        type="button"
+                    >
+                        Switch to Night
+                    </button>
+
+                    <select id="weatherSelect">
+
+                        <option value="sunny">
+                            Sunny
+                        </option>
+
+                        <option value="rain">
+                            Rain
+                        </option>
+
+                        <option value="snow">
+                            Snow
+                        </option>
+
+                    </select>
+
+                </section>
+
+
+                <!-- MUSIC -->
+
+                <section class="panel">
+
+                    <h2>
+                        Music
+                    </h2>
+
+                    <div class="music-buttons">
+
+                        <button
+                            id="musicToggleBtn"
+                            type="button"
+                        >
+                            Music: On
+                        </button>
+
+                        <button
+                            id="muteBtn"
+                            type="button"
+                        >
+                            Mute
+                        </button>
+
+                    </div>
+
+
+                    <label
+                        class="volume-label"
+                        for="volumeControl"
+                    >
+                        Volume
+                    </label>
+
+
+                    <input
+                        id="volumeControl"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="35"
+                    >
+
+
+                    <p class="small-note">
+                        Music starts after your first click because browsers block autoplay.
+                    </p>
+
+                </section>
+
+
+                <!-- EXPORT -->
+
+                <section class="panel">
+
+                    <button
+                        id="exportBtn"
+                        class="wide-btn export-btn"
+                        type="button"
+                    >
+                        Export World Image
+                    </button>
+
+                </section>
+
+            </aside>
+
+        </main>
+
+    </div>
+
+
+    <!-- STATUS MESSAGE -->
+
+    <div
+        id="statusMessage"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
